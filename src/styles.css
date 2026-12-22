@@ -1295,3 +1295,123 @@ kbd {
     padding: 8px 4px;
   }
 }
+
+/* A* board and Dijkstra comparison */
+.acell {
+  gap: 1px;
+}
+
+.acell-f {
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.acell-gh {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+
+.compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 28px;
+  margin-top: 18px;
+}
+
+.compare-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0;
+}
+
+.compare-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compare-stats dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-quiet);
+}
+
+.compare-stats dt span {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.compare-stats dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-note {
+  margin: 12px 0 0;
+  max-width: 44rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.compare-note[lang="en"] {
+  margin-top: 2px;
+  color: var(--ink-quiet);
+}
+
+.compare-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.compare-boards figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.compare-boards figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.compare-boards figcaption span[lang="en"] {
+  font-weight: 400;
+  color: var(--ink-quiet);
+}
+
+.compare-boards .board-weighted {
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .compare-boards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acell-f { font-size: 0.8rem; }
+  .acell-gh { font-size: 0.58rem; }
+  .compare-stats dd { font-size: 1.35rem; }
+}
+
+.compare-bar .speed button { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .compare-bar .speed button {
+    padding: 0 8px;
+    font-size: 0.92rem;
+  }
+}
