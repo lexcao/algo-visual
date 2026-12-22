@@ -18,7 +18,6 @@ export default function ControlBar ({
   return (
     <section className="controls" aria-label="步进控制">
       <p className="status" role="status">{status.zh}</p>
-      <p className="status-en" lang="en">{status.en}</p>
       <div className="controls-bar">
         <p className="tally">
           <span className="tally-k">步</span>

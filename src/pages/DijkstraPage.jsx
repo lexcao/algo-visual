@@ -71,27 +71,24 @@ export default function DijkstraPage () {
             onClick={() => applyPreset(preset)}
           >
             <span>{preset.labelZh}</span>
-            <span className="preset-en" lang="en">{preset.labelEn}</span>
           </button>
         ))}
         <button type="button" className="preset-btn" onClick={onRandom}>
           <span>随机地形</span>
-          <span className="preset-en" lang="en">Random</span>
         </button>
         <button type="button" className="preset-btn" onClick={onClear}>
           <span>全平地</span>
-          <span className="preset-en" lang="en">Flat</span>
         </button>
       </div>
 
       <ul className="legend">
-        <li><i className="swatch swatch-flat" aria-hidden="true"/>平地 1 <span lang="en">cost 1</span></li>
-        <li><i className="swatch swatch-sand" aria-hidden="true"/>沙地 3 <span lang="en">cost 3</span></li>
-        <li><i className="swatch swatch-ridge" aria-hidden="true"/>山地 5 <span lang="en">cost 5</span></li>
-        <li><i className="swatch swatch-wall" aria-hidden="true"/>墙 <span lang="en">wall</span></li>
-        <li><i className="swatch swatch-frontier" aria-hidden="true"/>队列中 <span lang="en">in PQ</span></li>
-        <li><i className="swatch swatch-seen" aria-hidden="true"/>已确定 <span lang="en">settled</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 最短路 <span lang="en">active / path</span></li>
+        <li><i className="swatch swatch-flat" aria-hidden="true"/>平地 1</li>
+        <li><i className="swatch swatch-sand" aria-hidden="true"/>沙地 3</li>
+        <li><i className="swatch swatch-ridge" aria-hidden="true"/>山地 5</li>
+        <li><i className="swatch swatch-wall" aria-hidden="true"/>墙</li>
+        <li><i className="swatch swatch-frontier" aria-hidden="true"/>队列中</li>
+        <li><i className="swatch swatch-seen" aria-hidden="true"/>已确定</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 最短路</li>
       </ul>
 
       <WeightedGridBoard
@@ -107,7 +104,7 @@ export default function DijkstraPage () {
       />
 
       <div className="frontier-row" aria-label="优先队列">
-        <span className="k">优先队列 (PQ)</span>
+        <span className="k">优先队列</span>
         {view.pq.length === 0 ? (
           <span className="chip is-quiet">空</span>
         ) : view.pq.slice(0, 8).map((item, idx) => (

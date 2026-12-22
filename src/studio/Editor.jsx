@@ -2,7 +2,6 @@ import React from 'react'
 
 export default function Editor ({
   label,
-  labelEn,
   value,
   onChange,
   onSubmit,
@@ -13,7 +12,7 @@ export default function Editor ({
   return (
     <form className="editor" onSubmit={onSubmit}>
       <label className="field">
-        <span className="field-k">{label} <span lang="en">{labelEn}</span></span>
+        <span className="field-k">{label}</span>
         <input
           value={value}
           onChange={event => onChange(event.target.value)}
@@ -28,7 +27,6 @@ export default function Editor ({
       {error ? (
         <p className="field-error" id={errorId} role="alert">
           {error.zh}
-          <span lang="en">{error.en}</span>
         </p>
       ) : null}
     </form>

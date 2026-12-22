@@ -60,10 +60,10 @@ export default function GridPage () {
         </button>
       </div>
       <ul className="legend">
-        <li><i className="swatch swatch-low" aria-hidden="true"/>墙 <span lang="en">wall</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 <span lang="en">current</span></li>
-        <li><i className="swatch swatch-frontier" aria-hidden="true"/>{kind} <span lang="en">{mode === 'dfs' ? 'stack' : 'queue'}</span></li>
-        <li><i className="swatch swatch-seen" aria-hidden="true"/>已取出 <span lang="en">visited</span></li>
+        <li><i className="swatch swatch-low" aria-hidden="true"/>墙</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前</li>
+        <li><i className="swatch swatch-frontier" aria-hidden="true"/>{kind}</li>
+        <li><i className="swatch swatch-seen" aria-hidden="true"/>已取出</li>
       </ul>
       <GridBoard
         walls={walls}

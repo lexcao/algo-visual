@@ -52,16 +52,15 @@ export default function QuickPage () {
     <Study route={route}>
       <Editor
         label="序列"
-        labelEn="Sequence"
         value={draft}
         onChange={setDraft}
         onSubmit={onApply}
         error={error}
       />
       <ul className="legend">
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>枢轴 <span lang="en">pivot</span></li>
-        <li><i className="swatch swatch-low" aria-hidden="true"/>当前区间 <span lang="en">range</span></li>
-        <li><i className="swatch swatch-quiet" aria-hidden="true"/>区间外 <span lang="en">outside</span></li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>枢轴</li>
+        <li><i className="swatch swatch-low" aria-hidden="true"/>当前区间</li>
+        <li><i className="swatch swatch-quiet" aria-hidden="true"/>区间外</li>
       </ul>
       <Beads
         values={view.values}

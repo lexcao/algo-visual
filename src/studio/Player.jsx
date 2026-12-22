@@ -49,7 +49,6 @@ export default function Player ({
   return (
     <section className="controls" aria-label="播放控制">
       <p className="status" role="status">{status.zh}</p>
-      <p className="status-en" lang="en">{status.en}</p>
       <div className="controls-bar">
         <p className="tally">
           <span className="tally-k">步</span>
@@ -83,11 +82,6 @@ export default function Player ({
         {onPrev
           ? '键盘：空格 播放或暂停，← 上一步，→ 单步，R 重置'
           : '键盘：空格 播放或暂停，→ 单步，R 重置'}
-      </p>
-      <p className="hint" lang="en">
-        {onPrev
-          ? 'Space plays or pauses. Left/Right arrows step. R resets.'
-          : 'Space plays or pauses. Right arrow steps. R resets.'}
       </p>
     </section>
   )

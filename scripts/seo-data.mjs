@@ -129,7 +129,7 @@ export function introBlock (route) {
   const links = variants.map(item => {
     const nums = readNums(item.id)
     const preview = nums ? `：${nums.join(' ')}` : item.preview ? `：${item.preview}` : ''
-    return `            <li><a href="${item.path}">${esc(item.labelZh)} <span lang="en">${esc(item.labelEn)}</span>${esc(preview)}</a></li>`
+    return `            <li><a href="${item.path}">${esc(item.labelZh)}${esc(preview)}</a></li>`
   }).join('\n')
   const ownNums = readNums(route.id)
   const sample = ownNums
@@ -137,16 +137,14 @@ export function introBlock (route) {
     : ''
   return `<article id="static-intro">
     <p class="static-brand"><a href="/binary-search">${esc(branding.name)}</a></p>
-    <h1>${esc(route.labelZh)} <span lang="en">${esc(route.labelEn)}</span></h1>
-    <p>${esc(route.introZh)}</p>
-    <p lang="en">${esc(route.introEn)}</p>${sample}
+    <h1>${esc(route.labelZh)}</h1>
+    <p>${esc(route.introZh)}</p>${sample}
     <nav aria-label="算法">
         <ul>
 ${links}
         </ul>
     </nav>
     <p class="static-note">逐步动画需要 JavaScript。上面的链接不需要。</p>
-    <p class="static-note" lang="en">The step-through needs JavaScript. The links above do not.</p>
 </article>`
 }
 

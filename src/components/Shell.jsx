@@ -59,7 +59,6 @@ export default function Shell ({ children }) {
                 aria-current={navCurrent(item, path) ? 'page' : undefined}
               >
                 <span>{item.labelZh}</span>
-                <span className="nav-en" lang="en">{item.labelEn}</span>
               </Link>
             ))}
           </nav>
@@ -75,7 +74,6 @@ export default function Shell ({ children }) {
                     aria-current={path === item.path ? 'page' : undefined}
                   >
                     {item.labelZh}
-                    <span className="nav-en" lang="en">{item.labelEn}</span>
                   </Link>
                 ))}
               </nav>
@@ -89,7 +87,6 @@ export default function Shell ({ children }) {
       <footer className="foot">
         <div className="foot-inner">
           <p>{branding.tagline}</p>
-          <p lang="en">{branding.taglineEn}</p>
         </div>
       </footer>
     </>
@@ -99,9 +96,8 @@ export default function Shell ({ children }) {
 export function Missing () {
   return (
     <article className="missing">
-      <h1>页面不存在 <span lang="en">Page not found</span></h1>
+      <h1>页面不存在</h1>
       <p>这个地址没有对应的算法页面。</p>
-      <p lang="en">This address does not match an algorithm page.</p>
       <Link className="text-link" to="/binary-search">返回二分查找</Link>
     </article>
   )
