@@ -32,6 +32,12 @@
       "labelEn": "Dijkstra"
     },
     {
+      "id": "astar",
+      "path": "/graph/astar",
+      "labelZh": "A*",
+      "labelEn": "A star"
+    },
+    {
       "id": "bst",
       "path": "/tree/bst",
       "labelZh": "搜索树",
@@ -224,6 +230,23 @@
       "complexityZh": "查找与插入的时间取决于树高 h：平衡树为 O(log n)，偏斜退化时为 O(n)。中序遍历访问每个节点一次，时间为 O(n)，递归栈空间为 O(h)。",
       "complexityEn": "Search and insertion take O(h) time for tree height h: O(log n) when balanced, O(n) when skewed. Inorder traversal visits every node in O(n) time using O(h) stack space.",
       "preview": "查找 · 插入 · 中序"
+    },
+    {
+      "id": "astar",
+      "path": "/graph/astar",
+      "family": "graph",
+      "teaches": "A* pathfinding on weighted grids compared with Dijkstra",
+      "titleSuffix": "加权网格上的 A* 寻路与 Dijkstra 对照",
+      "labelZh": "A* 寻路",
+      "labelEn": "A* search",
+      "summary": "在加权网格上逐步演示 A* 寻路：每个格子显示 f = g + h，h 为到终点的曼哈顿距离；可切换或并排对照 Dijkstra，比较两者已确定的格子数。",
+      "introZh": "A* 在 Dijkstra 的已走代价 g 之外，加上到终点的估计 h，每次取 f = g + h 最小的格子。方向更明确，通常比 Dijkstra 少展开格子，而路径代价仍然最小。",
+      "introEn": "A* adds an estimate h of the remaining distance to the cost so far g, and always expands the cell with the smallest f = g + h. The search heads toward the goal and usually settles fewer cells than Dijkstra, while the path cost stays minimal.",
+      "time": "O(E log V)",
+      "space": "O(V)",
+      "complexityZh": "最坏情况和 Dijkstra 一样是 O((V + E) log V)，额外空间 O(V)。启发函数越接近真实剩余代价，展开的格子越少；h = 0 时 A* 退化为 Dijkstra。",
+      "complexityEn": "The worst case matches Dijkstra at O((V + E) log V) with O(V) extra space. The closer the heuristic is to the true remaining cost, the fewer cells are expanded; with h = 0, A* becomes Dijkstra.",
+      "preview": "f = g + h"
     }
   ]
 }

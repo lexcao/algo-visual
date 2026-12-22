@@ -2,6 +2,7 @@ import React from 'react'
 import { BrowserRouter, Redirect, Route, Switch } from 'react-router-dom'
 import Shell, { Missing } from './components/Shell'
 import BinarySearch from './binary-search/index'
+import AstarPage from './pages/AstarPage'
 import BstPage from './pages/BstPage'
 import BubblePage from './pages/BubblePage'
 import DijkstraPage from './pages/DijkstraPage'
@@ -38,6 +39,11 @@ export default function App () {
         <Route exact path="/graph/dijkstra">
           <Shell>
             <DijkstraPage/>
+          </Shell>
+        </Route>
+        <Route exact path="/graph/astar">
+          <Shell>
+            <AstarPage/>
           </Shell>
         </Route>
         <Route exact path="/tree/bst">
