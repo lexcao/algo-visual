@@ -26,6 +26,18 @@
       "labelEn": "Grid"
     },
     {
+      "id": "dijkstra",
+      "path": "/graph/dijkstra",
+      "labelZh": "最短路",
+      "labelEn": "Dijkstra"
+    },
+    {
+      "id": "bst",
+      "path": "/tree/bst",
+      "labelZh": "搜索树",
+      "labelEn": "BST"
+    },
+    {
       "id": "two-pointers",
       "path": "/two-pointers",
       "labelZh": "双指针",
@@ -178,6 +190,40 @@
       "complexityZh": "每个数最多进窗口一次、出窗口一次，所以是 O(n)，只额外记下当前和与最大和。",
       "complexityEn": "Each value enters and leaves the window at most once, so the scan is O(n), keeping only the current sum and the best sum.",
       "preview": "2 1 5 1 3 2"
+    },
+    {
+      "id": "dijkstra",
+      "path": "/graph/dijkstra",
+      "family": "graph",
+      "teaches": "Dijkstra shortest path algorithm on weighted grids",
+      "titleSuffix": "加权网格上的 Dijkstra 最短路径",
+      "labelZh": "最短路径",
+      "labelEn": "Dijkstra",
+      "summary": "在加权网格上逐步演示 Dijkstra 最短路径算法：点击切换平地、沙地、山地和墙，观察优先队列与边松弛如何找到最小代价路径。",
+      "introZh": "每个格子都有通行代价。Dijkstra 每次从优先队列取出当前总代价最小的格子，用它去松弛相邻格子的距离，第一次到达终点就是全局最小代价路径。",
+      "introEn": "Every cell has a traversal cost. Dijkstra repeatedly settles the lowest-cost cell from a priority queue and relaxes its neighbors, so the first time the goal is settled its path is guaranteed optimal.",
+      "time": "O(E log V)",
+      "space": "O(V)",
+      "complexityZh": "使用最小堆优先队列时，每条边最多触发一次松弛入堆，时间为 O((V + E) log V)（网格中约为 O(R×C log(R×C))），额外空间 O(V)。要求所有边权非负。",
+      "complexityEn": "With a binary min-heap priority queue, time is O((V + E) log V) and extra space is O(V). All edge weights must be non-negative.",
+      "preview": "5×8 加权图"
+    },
+    {
+      "id": "bst",
+      "path": "/tree/bst",
+      "family": "tree",
+      "teaches": "Binary search tree search, insertion, and inorder traversal",
+      "titleSuffix": "二叉搜索树的查找、插入与中序遍历",
+      "labelZh": "二叉搜索树",
+      "labelEn": "Binary search tree",
+      "summary": "逐步演示二叉搜索树（BST）的查找、插入与中序遍历：支持切换平衡树与偏斜树预设，实时观察比较路径、调用栈与有序输出。",
+      "introZh": "二叉搜索树满足左子树都小于根、右子树都大于根。查找与插入每步都能直接排除一整侧子树；按左—根—右中序遍历，则天然得到升序序列。",
+      "introEn": "In a binary search tree, every left subtree holds smaller values and every right subtree holds larger ones. Search and insertion discard one branch at each node, while inorder traversal always yields sorted values.",
+      "time": "O(h)",
+      "space": "O(h)",
+      "complexityZh": "查找与插入的时间取决于树高 h：平衡树为 O(log n)，偏斜退化时为 O(n)。中序遍历访问每个节点一次，时间为 O(n)，递归栈空间为 O(h)。",
+      "complexityEn": "Search and insertion take O(h) time for tree height h: O(log n) when balanced, O(n) when skewed. Inorder traversal visits every node in O(n) time using O(h) stack space.",
+      "preview": "查找 · 插入 · 中序"
     }
   ]
 }

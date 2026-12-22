@@ -15,6 +15,7 @@ export function usePlayback (frames) {
   const playing = live ? run.playing : false
   const length = frames.length
   const done = length > 0 && index >= length - 1
+  const canStepBack = index >= 0
 
   useEffect(() => {
     if (!playing) return undefined
@@ -55,6 +56,16 @@ export function usePlayback (frames) {
     }))
   }
 
+  function stepBack () {
+    if (index < 0) return
+    setRun(current => ({
+      ...current,
+      frames,
+      playing: false,
+      index: Math.max(-1, current.index - 1)
+    }))
+  }
+
   function reset () {
     setRun({ frames, index: -1, playing: false })
   }
@@ -64,10 +75,12 @@ export function usePlayback (frames) {
     frame: index >= 0 ? frames[index] : null,
     playing,
     done,
+    canStepBack,
     speed,
     setSpeed,
     toggle,
     step,
+    stepBack,
     reset,
     stepCount: index < 0 ? 0 : index + 1,
     total: length
