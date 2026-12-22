@@ -60,12 +60,16 @@ export default function GridPage () {
         </button>
       </div>
       <ul className="legend">
-        <li><i className="swatch swatch-low" aria-hidden="true"/>墙</li>
+        <li><i className="swatch swatch-start" aria-hidden="true"/>起点</li>
+        <li><i className="swatch swatch-goal" aria-hidden="true"/>终点</li>
+        <li><i className="swatch swatch-wall" aria-hidden="true"/>墙</li>
         <li><i className="swatch swatch-mid" aria-hidden="true"/>当前</li>
         <li><i className="swatch swatch-frontier" aria-hidden="true"/>{kind}</li>
         <li><i className="swatch swatch-seen" aria-hidden="true"/>已取出</li>
+        <li><i className="swatch swatch-path" aria-hidden="true"/>路径</li>
       </ul>
-      <GridBoard
+      <div className="stage-card board-stage">
+        <GridBoard
         walls={walls}
         onToggle={onToggle}
         current={view.current}
@@ -73,7 +77,8 @@ export default function GridPage () {
         visited={view.visited}
         path={view.path}
         found={view.phase === 'found'}
-      />
+        />
+      </div>
       <div className="frontier-row" aria-label={kind}>
         <span className="field-k">{kind}</span>
         {view.frontier.length === 0 ? <span className="chip is-quiet">空</span> : view.frontier.map((cell, index) => (

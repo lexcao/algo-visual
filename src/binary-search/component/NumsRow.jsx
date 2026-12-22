@@ -1,24 +1,10 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 
-const MARKS = {
-  low: '低',
-  mid: '中',
-  high: '高'
-}
+const MARKS = { low: '低', mid: '中', high: '高' }
 
-export default function NumsRow ({
-  nums,
-  l,
-  h,
-  m,
-  t,
-  running,
-  readonly = false,
-  compact = false,
-  onSelect
-}) {
+export default function NumsRow ({ nums, l, h, m, t, running, readonly, onSelect }) {
   const n = nums.length
-  const ranged = l >= 0 && h >= l && h < n
+  const ranged = n > 0 && l >= 0 && h >= l && h < n
   const trackRef = useRef(null)
   const [box, setBox] = useState(null)
 
@@ -31,17 +17,20 @@ export default function NumsRow ({
         setBox(null)
         return
       }
-      const cells = track.querySelectorAll('.cell')
-      const start = cells[l]
-      const end = cells[h]
-      if (!start || !end) return
+      const tiles = track.querySelectorAll('.cell-wrap')
+      const aEl = tiles[l]
+      const bEl = tiles[h]
+      if (!aEl || !bEl) return
       const host = track.getBoundingClientRect()
-      const a = start.getBoundingClientRect()
-      const b = end.getBoundingClientRect()
+      const a = aEl.getBoundingClientRect()
+      const b = bEl.getBoundingClientRect()
+      const cell = aEl.querySelector('.cell')
+      const cellBox = cell ? cell.getBoundingClientRect() : a
       setBox({
         left: a.left - host.left,
         width: Math.max(0, b.right - a.left),
-        top: a.bottom - host.top + 8
+        top: cellBox.bottom - host.top + 8,
+        bandHeight: cellBox.height + 10
       })
     }
 
@@ -53,24 +42,26 @@ export default function NumsRow ({
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [ranged, l, h, n, compact, nums])
+  }, [ranged, l, h, n, nums])
 
   return (
-    <div className={compact ? 'row row-compact' : 'row'}>
+    <div className={readonly ? 'row row-readonly' : 'stage-card row'}>
       <div className="row-scroll">
         <div
-          className="row-track"
+          className="track"
           ref={trackRef}
           style={box ? {
             '--n': n,
             '--span-left': `${box.left}px`,
             '--span-width': `${box.width}px`,
-            '--span-top': `${box.top}px`
+            '--span-top': `${box.top}px`,
+            '--band-h': `${box.bandHeight}px`
           } : { '--n': n }}
           role={readonly ? undefined : 'group'}
           aria-label={readonly ? undefined : '数组，点击一个数把它设为目标'}
           aria-hidden={readonly ? true : undefined}
         >
+          {ranged && box && <div className="range-band" aria-hidden="true"/>}
           {ranged && box && <div className="span" aria-hidden="true"/>}
           {nums.map((value, index) => {
             const out = ranged && (index < l || index > h)
@@ -84,15 +75,17 @@ export default function NumsRow ({
             if (isHigh) marks.push('high')
             const className = [
               'cell',
+              'array-cell',
               out ? 'is-out' : '',
-              isMid ? 'is-mid' : '',
-              isTarget ? 'is-target' : ''
+              isMid && isTarget ? 'is-found' : isMid ? 'is-mid' : '',
+              isTarget && !isMid ? 'is-target' : ''
             ].filter(Boolean).join(' ')
 
             const label = `下标 ${index}，值 ${value}${out ? '，已排除' : ''}${isMid ? '，中点' : ''}${isTarget ? '，目标' : ''}`
 
             return (
               <div className="cell-wrap" key={index}>
+                <span className="cell-idx" aria-hidden="true">{index}</span>
                 {readonly ? (
                   <div className={className}>{value}</div>
                 ) : (

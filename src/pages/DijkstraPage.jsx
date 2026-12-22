@@ -82,16 +82,19 @@ export default function DijkstraPage () {
       </div>
 
       <ul className="legend">
-        <li><i className="swatch swatch-flat" aria-hidden="true"/>平地 1</li>
+        <li><i className="swatch swatch-start" aria-hidden="true"/>起点</li>
+        <li><i className="swatch swatch-goal" aria-hidden="true"/>终点</li>
         <li><i className="swatch swatch-sand" aria-hidden="true"/>沙地 3</li>
         <li><i className="swatch swatch-ridge" aria-hidden="true"/>山地 5</li>
         <li><i className="swatch swatch-wall" aria-hidden="true"/>墙</li>
         <li><i className="swatch swatch-frontier" aria-hidden="true"/>队列中</li>
         <li><i className="swatch swatch-seen" aria-hidden="true"/>已确定</li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 最短路</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前</li>
+        <li><i className="swatch swatch-path" aria-hidden="true"/>最短路</li>
       </ul>
 
-      <WeightedGridBoard
+      <div className="stage-card board-stage">
+        <WeightedGridBoard
         weights={weights}
         onCycle={onCycle}
         current={view.current}
@@ -101,7 +104,8 @@ export default function DijkstraPage () {
         dist={view.dist}
         path={view.path}
         found={view.phase === 'found'}
-      />
+        />
+      </div>
 
       <div className="frontier-row" aria-label="优先队列">
         <span className="k">优先队列</span>
