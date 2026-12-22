@@ -15,6 +15,8 @@ export default function Player ({
   detail,
   onToggle,
   onStep,
+  onPrev,
+  canPrev,
   onReset,
   onSpeed
 }) {
@@ -23,7 +25,7 @@ export default function Player ({
       if (event.repeat) return
       const tag = event.target && event.target.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
-      if (event.target && event.target.closest && event.target.closest('.code, .nav, .subnav, .board')) return
+      if (event.target && event.target.closest && event.target.closest('.code, .nav, .subnav, .board, .tree-board')) return
       if (event.key === ' ' || event.code === 'Space') {
         if (tag === 'BUTTON') return
         event.preventDefault()
@@ -31,6 +33,9 @@ export default function Player ({
       } else if (event.key === 'ArrowRight' && !event.altKey && !event.metaKey && !event.ctrlKey) {
         event.preventDefault()
         onStep()
+      } else if (event.key === 'ArrowLeft' && onPrev && !event.altKey && !event.metaKey && !event.ctrlKey) {
+        event.preventDefault()
+        onPrev()
       } else if ((event.key === 'r' || event.key === 'R') && !event.metaKey && !event.ctrlKey && !event.altKey) {
         onReset()
       }
@@ -66,13 +71,24 @@ export default function Player ({
           ))}
         </div>
         <button type="button" className="btn btn-ghost" onClick={onReset}>重置</button>
+        {onPrev ? (
+          <button type="button" className="btn btn-ghost" onClick={onPrev} disabled={!canPrev}>上一步</button>
+        ) : null}
         <button type="button" className="btn btn-ghost" onClick={onStep} disabled={done}>单步</button>
         <button type="button" className="btn btn-primary" onClick={onToggle} disabled={done}>
           {label}
         </button>
       </div>
-      <p className="hint">键盘：空格 播放或暂停，→ 单步，R 重置</p>
-      <p className="hint" lang="en">Space plays or pauses. Right arrow steps. R resets.</p>
+      <p className="hint">
+        {onPrev
+          ? '键盘：空格 播放或暂停，← 上一步，→ 单步，R 重置'
+          : '键盘：空格 播放或暂停，→ 单步，R 重置'}
+      </p>
+      <p className="hint" lang="en">
+        {onPrev
+          ? 'Space plays or pauses. Left/Right arrows step. R resets.'
+          : 'Space plays or pauses. Right arrow steps. R resets.'}
+      </p>
     </section>
   )
 }

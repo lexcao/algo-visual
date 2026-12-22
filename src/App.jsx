@@ -2,7 +2,9 @@ import React from 'react'
 import { BrowserRouter, Redirect, Route, Switch } from 'react-router-dom'
 import Shell, { Missing } from './components/Shell'
 import BinarySearch from './binary-search/index'
+import BstPage from './pages/BstPage'
 import BubblePage from './pages/BubblePage'
+import DijkstraPage from './pages/DijkstraPage'
 import GridPage from './pages/GridPage'
 import QuickPage from './pages/QuickPage'
 import TwoPointersPage from './pages/TwoPointersPage'
@@ -31,6 +33,16 @@ export default function App () {
         <Route exact path="/graph/grid-search">
           <Shell>
             <GridPage/>
+          </Shell>
+        </Route>
+        <Route exact path="/graph/dijkstra">
+          <Shell>
+            <DijkstraPage/>
+          </Shell>
+        </Route>
+        <Route exact path="/tree/bst">
+          <Shell>
+            <BstPage/>
           </Shell>
         </Route>
         <Route exact path="/two-pointers">
