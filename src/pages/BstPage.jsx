@@ -148,12 +148,10 @@ export default function BstPage () {
               onClick={() => applyPreset(preset)}
             >
               <span>{preset.labelZh}</span>
-              <span className="preset-en" lang="en">{preset.labelEn}</span>
             </button>
           ))}
           <button type="button" className="preset-btn" onClick={onRandom}>
             <span>随机树</span>
-            <span className="preset-en" lang="en">Random</span>
           </button>
         </div>
       </div>
@@ -163,7 +161,6 @@ export default function BstPage () {
           <div className="field field-short">
             <label htmlFor="bst-target">
               {mode === 'insert' ? '待插入值' : '查找目标'}
-              <span lang="en">{mode === 'insert' ? 'Insert value' : 'Target'}</span>
             </label>
             <input
               id="bst-target"
@@ -182,16 +179,15 @@ export default function BstPage () {
           {error ? (
             <p className="field-error" role="alert">
               {error.zh}
-              <span lang="en">{error.en}</span>
             </p>
           ) : null}
         </form>
       ) : null}
 
       <ul className="legend">
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 命中 <span lang="en">active</span></li>
-        <li><i className="swatch swatch-frontier" aria-hidden="true"/>比较路径 / 栈 <span lang="en">path / stack</span></li>
-        <li><i className="swatch swatch-seen" aria-hidden="true"/>已访问 / 已输出 <span lang="en">visited</span></li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 命中</li>
+        <li><i className="swatch swatch-frontier" aria-hidden="true"/>比较路径 / 栈</li>
+        <li><i className="swatch swatch-seen" aria-hidden="true"/>已访问 / 已输出</li>
       </ul>
 
       <TreeBoard

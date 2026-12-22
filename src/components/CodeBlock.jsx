@@ -27,7 +27,7 @@ export default function CodeBlock ({ code, line }) {
   const lines = code.replace(/\n$/, '').split('\n')
   return (
     <section className="code-section" aria-labelledby="code-heading">
-      <h2 id="code-heading" className="section-title">代码 <span lang="en">Code</span></h2>
+      <h2 id="code-heading" className="section-title">代码</h2>
       <pre className="code" aria-label="当前算法的代码，当前行已标出">
         <code>
           {lines.map((text, index) => {

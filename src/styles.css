@@ -126,14 +126,6 @@ body {
   box-shadow: inset 0 -2px 0 var(--cinnabar);
 }
 
-.nav-en {
-  display: block;
-  margin-top: 2px;
-  color: #E4D5C6;
-  font-size: 0.75rem;
-  letter-spacing: 0.01em;
-}
-
 .work { padding: 28px 0 16px; }
 
 h1 { margin: 0; font-weight: 600; }
@@ -147,32 +139,11 @@ h1 { margin: 0; font-weight: 600; }
   text-wrap: balance;
 }
 
-.h1-en {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--sans);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--ink-soft);
-}
-
 .lede,
-.lede-en {
-  max-width: 68ch;
-}
-
 .lede {
   margin: 12px 0 0;
   font-size: 1.05rem;
   line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.lede-en {
-  margin: 8px 0 0;
-  color: var(--ink-soft);
-  font-size: 1rem;
   text-wrap: pretty;
 }
 
@@ -338,13 +309,6 @@ h1 { margin: 0; font-weight: 600; }
   max-width: 68ch;
   font-size: 1.125rem;
   line-height: 1.45;
-}
-
-.status-en {
-  margin: 4px 0 0;
-  max-width: 68ch;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
 }
 
 .controls-bar {
@@ -989,7 +953,6 @@ kbd {
 
   .nav a,
   .subnav a { white-space: nowrap; }
-  .nav-en { display: none; }
 
   .subnav {
     width: 100%;
@@ -1010,7 +973,6 @@ kbd {
   .work { padding-top: 20px; }
   .lede { margin-top: 10px; }
   .h1-zh { font-size: 1.25rem; }
-  .h1-en { font-size: 0.9rem; }
 
   .row-track { --gap: 4px; }
   .cell {
@@ -1082,8 +1044,8 @@ kbd {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  min-height: 38px;
-  padding: 6px 12px;
+  min-height: 34px;
+  padding: 5px 12px;
   border: 1px solid #C9BFB2;
   border-radius: 4px;
   background: var(--bone-raised);
@@ -1103,12 +1065,6 @@ kbd {
   background: var(--lacquer);
   border-color: var(--lacquer);
   color: var(--bone);
-}
-
-.preset-en {
-  font-size: 0.78rem;
-  font-weight: 400;
-  opacity: 0.76;
 }
 
 .swatch-flat {
@@ -1287,10 +1243,6 @@ kbd {
     font-size: 0.84rem;
   }
 
-  .preset-en {
-    display: none;
-  }
-
   .tree-board {
     padding: 8px 4px;
   }
@@ -1343,11 +1295,6 @@ kbd {
   color: var(--ink-quiet);
 }
 
-.compare-stats dt span {
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
 .compare-stats dd {
   margin: 0;
   font-size: 1.6rem;
@@ -1361,11 +1308,6 @@ kbd {
   max-width: 44rem;
   color: var(--ink-soft);
   font-size: 0.95rem;
-}
-
-.compare-note[lang="en"] {
-  margin-top: 2px;
-  color: var(--ink-quiet);
 }
 
 .compare-boards {
@@ -1384,13 +1326,8 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
-  margin-top: 14px;
+  margin-top: 10px;
   font-weight: 600;
-}
-
-.compare-boards figcaption span[lang="en"] {
-  font-weight: 400;
-  color: var(--ink-quiet);
 }
 
 .compare-boards .board-weighted {

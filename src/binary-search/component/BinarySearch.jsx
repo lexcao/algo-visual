@@ -96,16 +96,14 @@ export default function Visualizer () {
     <article>
       <h1>
         <span className="h1-zh">{route.labelZh}</span>
-        <span className="h1-en" lang="en">{route.labelEn}</span>
       </h1>
       <p className="lede">{route.introZh}</p>
-      <p className="lede-en" lang="en">{route.introEn}</p>
 
       <ul className="legend">
-        <li><i className="swatch swatch-low" aria-hidden="true"/>低 <span lang="en">low</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>中 <span lang="en">mid</span></li>
-        <li><i className="swatch swatch-high" aria-hidden="true"/>高 <span lang="en">high</span></li>
-        <li><i className="swatch swatch-target" aria-hidden="true"/>目标 <span lang="en">target</span></li>
+        <li><i className="swatch swatch-low" aria-hidden="true"/>低</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>中</li>
+        <li><i className="swatch swatch-high" aria-hidden="true"/>高</li>
+        <li><i className="swatch swatch-target" aria-hidden="true"/>目标</li>
       </ul>
 
       <NumsRow
@@ -136,11 +134,10 @@ export default function Visualizer () {
       <CodeBlock code={variant.code} line={pos.line}/>
 
       <section className="trace" aria-labelledby="trace-heading">
-        <h2 id="trace-heading" className="section-title">步骤记录 <span lang="en">Trace</span></h2>
+        <h2 id="trace-heading" className="section-title">步骤记录</h2>
         {generated.length === 0 ? (
           <>
             <p className="trace-empty">还没有步骤。选择目标后按开始。</p>
-            <p className="trace-empty trace-en" lang="en">No steps yet. Choose a target, then press start.</p>
           </>
         ) : (
           <ol className="trace-list">
@@ -151,7 +148,6 @@ export default function Visualizer () {
                   <span className="trace-n">{index + 1}</span>
                   <div className="trace-body">
                     <p>{sentence.zh}</p>
-                    <p className="trace-en" lang="en">{sentence.en}</p>
                     <NumsRow compact readonly nums={snapshot.nums} l={snapshot.l} h={snapshot.h} m={snapshot.m} t={snapshot.t}/>
                   </div>
                 </li>

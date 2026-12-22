@@ -116,16 +116,13 @@ export default function AstarPage () {
             onClick={() => applyPreset(preset)}
           >
             <span>{preset.labelZh}</span>
-            <span className="preset-en" lang="en">{preset.labelEn}</span>
           </button>
         ))}
         <button type="button" className="preset-btn" onClick={() => { setPresetId('random'); setWeights(randomWeights()) }}>
           <span>随机地形</span>
-          <span className="preset-en" lang="en">Random</span>
         </button>
         <button type="button" className="preset-btn" onClick={() => { setPresetId('clear'); setWeights(createEmptyWeights()) }}>
           <span>全平地</span>
-          <span className="preset-en" lang="en">Flat</span>
         </button>
       </div>
 
@@ -144,15 +141,15 @@ export default function AstarPage () {
         </div>
         <dl className="compare-stats" aria-label="已确定格子数对照">
           <div>
-            <dt>A* 已确定 <span lang="en">settled</span></dt>
+            <dt>A* 已确定</dt>
             <dd data-testid="astar-settled">{compare.astarSettled}</dd>
           </div>
           <div>
-            <dt>Dijkstra 已确定 <span lang="en">settled</span></dt>
+            <dt>Dijkstra 已确定</dt>
             <dd data-testid="dijkstra-settled">{compare.dijkstraSettled}</dd>
           </div>
           <div>
-            <dt>最短代价 <span lang="en">cost</span></dt>
+            <dt>最短代价</dt>
             <dd data-testid="compare-cost">
               {compare.astarFound ? `${compare.astarCost} / ${compare.dijkstraCost}` : '—'}
             </dd>
@@ -168,26 +165,18 @@ export default function AstarPage () {
               : `同一地形跑完后，A* 确定了 ${compare.astarSettled} 个格子，Dijkstra 确定了 ${compare.dijkstraSettled} 个，路径代价相同。`)
           : '终点不可达：两种搜索都会确定所有能走到的格子。'}
       </p>
-      <p className="compare-note" lang="en">
-        {compare.astarFound
-          ? `On this terrain, A* settled ${compare.astarSettled} cells and Dijkstra settled ${compare.dijkstraSettled}; both paths cost ${compare.astarCost}.`
-          : 'The goal is unreachable: both searches settle every reachable cell.'}
-      </p>
       <p className="compare-note">
         启发函数 h = 到终点的曼哈顿距离 × 1。可通行格子的最小代价是 1，所以 h 不会高估剩余代价，可采纳且一致，A* 得到的仍是最短路。格子里上方是 f，下方是 g+h。
       </p>
-      <p className="compare-note" lang="en">
-        Heuristic h = Manhattan distance to the goal × 1. Every passable cell costs at least 1, so h never overestimates the remaining cost; it is admissible and consistent, and A* still finds a shortest path. Each cell shows f on top and g+h below.
-      </p>
 
       <ul className="legend">
-        <li><i className="swatch swatch-flat" aria-hidden="true"/>平地 1 <span lang="en">cost 1</span></li>
-        <li><i className="swatch swatch-sand" aria-hidden="true"/>沙地 3 <span lang="en">cost 3</span></li>
-        <li><i className="swatch swatch-ridge" aria-hidden="true"/>山地 5 <span lang="en">cost 5</span></li>
-        <li><i className="swatch swatch-wall" aria-hidden="true"/>墙 <span lang="en">wall</span></li>
-        <li><i className="swatch swatch-frontier" aria-hidden="true"/>开放列表 <span lang="en">open</span></li>
-        <li><i className="swatch swatch-seen" aria-hidden="true"/>已确定 <span lang="en">settled</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 最短路 <span lang="en">active / path</span></li>
+        <li><i className="swatch swatch-flat" aria-hidden="true"/>平地 1</li>
+        <li><i className="swatch swatch-sand" aria-hidden="true"/>沙地 3</li>
+        <li><i className="swatch swatch-ridge" aria-hidden="true"/>山地 5</li>
+        <li><i className="swatch swatch-wall" aria-hidden="true"/>墙</li>
+        <li><i className="swatch swatch-frontier" aria-hidden="true"/>开放列表</li>
+        <li><i className="swatch swatch-seen" aria-hidden="true"/>已确定</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 最短路</li>
       </ul>
 
       {viewMode === 'both' ? (
@@ -195,14 +184,12 @@ export default function AstarPage () {
           <figure>
             <figcaption>
               <span>A* 最终结果</span>
-              <span lang="en">A* final · settled {compare.astarSettled}</span>
             </figcaption>
             {astarBoardFinal(weights, aFrames, onCycle)}
           </figure>
           <figure>
             <figcaption>
               <span>Dijkstra 最终结果</span>
-              <span lang="en">Dijkstra final · settled {compare.dijkstraSettled}</span>
             </figcaption>
             <WeightedGridBoard
               weights={weights}
@@ -221,7 +208,7 @@ export default function AstarPage () {
 
       {showDijkstra ? (
         <div className="frontier-row" aria-label="优先队列">
-          <span className="k">优先队列 (PQ)</span>
+          <span className="k">优先队列</span>
           {dView.pq.length === 0 ? <span className="chip is-quiet">空</span> : dView.pq.slice(0, 8).map((item, idx) => (
             <span key={item.r + ',' + item.c + ':' + item.dist + ':' + idx} className={'chip' + (idx === 0 ? ' is-next' : '')}>
               ({item.r + 1},{item.c + 1})·{item.dist}
@@ -230,7 +217,7 @@ export default function AstarPage () {
         </div>
       ) : (
         <div className="frontier-row" aria-label="开放列表">
-          <span className="k">开放列表 (Open)</span>
+          <span className="k">开放列表</span>
           {(viewMode === 'both' ? aFrames[aFrames.length - 1].open : aView.open).length === 0 ? (
             <span className="chip is-quiet">空</span>
           ) : (viewMode === 'both' ? aFrames[aFrames.length - 1].open : aView.open).slice(0, 8).map((item, idx) => (

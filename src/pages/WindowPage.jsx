@@ -71,14 +71,13 @@ export default function WindowPage () {
     <Study route={route}>
       <Editor
         label="序列"
-        labelEn="Sequence"
         value={draft}
         onChange={setDraft}
         onSubmit={onApply}
         error={error}
       >
         <label className="field field-short">
-          <span className="field-k">k <span lang="en">Width</span></span>
+          <span className="field-k">k</span>
           <input
             value={kDraft}
             onChange={event => setKDraft(event.target.value)}
@@ -88,9 +87,9 @@ export default function WindowPage () {
         </label>
       </Editor>
       <ul className="legend">
-        <li><i className="swatch swatch-low" aria-hidden="true"/>窗口 <span lang="en">window</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>新进入 <span lang="en">entering</span></li>
-        <li><i className="swatch swatch-quiet" aria-hidden="true"/>窗口外 <span lang="en">outside</span></li>
+        <li><i className="swatch swatch-low" aria-hidden="true"/>窗口</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>新进入</li>
+        <li><i className="swatch swatch-quiet" aria-hidden="true"/>窗口外</li>
       </ul>
       <RangeRow
         values={view.values}

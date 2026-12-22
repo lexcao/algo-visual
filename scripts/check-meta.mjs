@@ -52,7 +52,7 @@ function expectRoute (file, route) {
     fail(`${file} WebSite JSON-LD`)
   }
   if (route.id !== 'index' && !html.includes('LearningResource')) fail(`${file} LearningResource JSON-LD`)
-  if (!html.includes(route.introZh) || !html.includes(route.introEn)) fail(`${file} bilingual intro`)
+  if (!html.includes(route.introZh)) fail(`${file} Chinese intro`)
   for (const item of catalog.routes) {
     if (item.id === 'index') continue
     if (!html.includes(`href="${item.path}"`)) fail(`${file} missing link ${item.path}`)
@@ -73,7 +73,7 @@ const notFound = read('404.html')
 if (notFound) {
   if (!notFound.includes('noindex')) fail('404.html is indexable')
   if (!notFound.includes('页面不存在')) fail('404.html copy')
-  if (!notFound.includes('Page not found')) fail('404.html english')
+  if (!notFound.includes('页面不存在')) fail('404.html Chinese')
   if (notFound.includes('rel="canonical" href="https://algo.lexcao.io/404"')) fail('404.html should not canonicalize itself')
 }
 

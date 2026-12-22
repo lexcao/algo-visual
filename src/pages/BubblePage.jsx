@@ -63,16 +63,15 @@ export default function BubblePage () {
     <Study route={route}>
       <Editor
         label="序列"
-        labelEn="Sequence"
         value={draft}
         onChange={setDraft}
         onSubmit={onApply}
         error={error}
       />
       <ul className="legend">
-        <li><i className="swatch swatch-low" aria-hidden="true"/>未排序 <span lang="en">unsorted</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>正在比较 <span lang="en">comparing</span></li>
-        <li><i className="swatch swatch-quiet" aria-hidden="true"/>已归位 <span lang="en">settled</span></li>
+        <li><i className="swatch swatch-low" aria-hidden="true"/>未排序</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>正在比较</li>
+        <li><i className="swatch swatch-quiet" aria-hidden="true"/>已归位</li>
       </ul>
       <Beads
         values={view.values}

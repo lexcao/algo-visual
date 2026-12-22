@@ -85,14 +85,13 @@ export default function TwoPointersPage () {
     <Study route={route}>
       <Editor
         label="升序序列"
-        labelEn="Sorted sequence"
         value={draft}
         onChange={setDraft}
         onSubmit={onApply}
         error={error}
       >
         <label className="field field-short">
-          <span className="field-k">目标 <span lang="en">Target</span></span>
+          <span className="field-k">目标</span>
           <input
             value={targetDraft}
             onChange={event => setTargetDraft(event.target.value)}
@@ -103,9 +102,9 @@ export default function TwoPointersPage () {
         <button type="button" className="btn btn-ghost" onClick={sortDraft}>排成升序</button>
       </Editor>
       <ul className="legend">
-        <li><i className="swatch swatch-low" aria-hidden="true"/>左与右 <span lang="en">ends</span></li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>找到的一对 <span lang="en">pair</span></li>
-        <li><i className="swatch swatch-quiet" aria-hidden="true"/>已排除 <span lang="en">discarded</span></li>
+        <li><i className="swatch swatch-low" aria-hidden="true"/>左与右</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>找到的一对</li>
+        <li><i className="swatch swatch-quiet" aria-hidden="true"/>已排除</li>
       </ul>
       <RangeRow
         values={view.values}
