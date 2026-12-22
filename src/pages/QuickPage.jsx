@@ -58,7 +58,8 @@ export default function QuickPage () {
         error={error}
       />
       <ul className="legend">
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>枢轴</li>
+        <li><i className="swatch swatch-pivot" aria-hidden="true"/>枢轴</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>正在比较</li>
         <li><i className="swatch swatch-low" aria-hidden="true"/>当前区间</li>
         <li><i className="swatch swatch-quiet" aria-hidden="true"/>区间外</li>
       </ul>

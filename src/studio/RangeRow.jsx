@@ -22,16 +22,20 @@ export default function RangeRow ({
         setBox(null)
         return
       }
-      const start = track.querySelector(`[data-index="${lo}"]`)
-      const end = track.querySelector(`[data-index="${hi}"]`)
-      if (!start || !end) return
+      const tiles = track.querySelectorAll('.cell-wrap')
+      const aEl = tiles[lo]
+      const bEl = tiles[hi]
+      if (!aEl || !bEl) return
       const host = track.getBoundingClientRect()
-      const a = start.getBoundingClientRect()
-      const b = end.getBoundingClientRect()
+      const a = aEl.getBoundingClientRect()
+      const b = bEl.getBoundingClientRect()
+      const cell = aEl.querySelector('.cell')
+      const cellBox = cell ? cell.getBoundingClientRect() : a
       setBox({
         left: a.left - host.left,
         width: Math.max(0, b.right - a.left),
-        top: a.bottom - host.top + 8
+        top: cellBox.bottom - host.top + 8,
+        bandHeight: cellBox.height + 10
       })
     }
 
@@ -46,20 +50,22 @@ export default function RangeRow ({
   }, [ranged, lo, hi, n, values])
 
   return (
-    <div className="row">
+    <div className="stage-card row">
       <div className="row-scroll">
         <div
-          className="row-track"
+          className="track"
           ref={trackRef}
           style={box ? {
             '--n': n,
             '--span-left': `${box.left}px`,
             '--span-width': `${box.width}px`,
-            '--span-top': `${box.top}px`
+            '--span-top': `${box.top}px`,
+            '--band-h': `${box.bandHeight}px`
           } : { '--n': n }}
           role="img"
-          aria-label={label || `序列 ${values.join(' ')}`}
+          aria-label={label}
         >
+          {ranged && box ? <div className="range-band" aria-hidden="true"/> : null}
           {ranged && box ? <div className="span" aria-hidden="true"/> : null}
           {values.map((value, index) => {
             const out = ranged && (index < lo || index > hi)
@@ -67,15 +73,22 @@ export default function RangeRow ({
             const mark = marks[index] || []
             const className = [
               'cell',
+              'array-cell',
               out ? 'is-out' : '',
               isHot ? 'is-mid' : ''
             ].filter(Boolean).join(' ')
             return (
               <div className="cell-wrap" key={index}>
-                <div className={className} data-index={index}>{value}</div>
+                <span className="cell-idx" aria-hidden="true">{index}</span>
+                <div className={className}>{value}</div>
                 <div className="marks">
                   {mark.map(item => (
-                    <span key={item} className={item === '最优' ? 'mark mark-mid' : 'mark'}>{item}</span>
+                    <span
+                      key={item}
+                      className={isHot ? 'mark mark-mid' : 'mark'}
+                    >
+                      {item}
+                    </span>
                   ))}
                 </div>
               </div>

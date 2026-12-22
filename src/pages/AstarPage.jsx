@@ -156,40 +156,31 @@ export default function AstarPage () {
           </div>
         </dl>
       </div>
-      <p className="compare-note" data-testid="compare-note">
-        {compare.astarFound
-          ? (saved > 0
-            ? `同一地形跑完后，A* 比 Dijkstra 少确定 ${saved} 个格子，路径代价相同。`
-            : saved === 0
-              ? '同一地形跑完后，两者确定的格子数相同，路径代价相同。'
-              : `同一地形跑完后，A* 确定了 ${compare.astarSettled} 个格子，Dijkstra 确定了 ${compare.dijkstraSettled} 个，路径代价相同。`)
-          : '终点不可达：两种搜索都会确定所有能走到的格子。'}
-      </p>
-      <p className="compare-note">
-        启发函数 h = 到终点的曼哈顿距离 × 1。可通行格子的最小代价是 1，所以 h 不会高估剩余代价，可采纳且一致，A* 得到的仍是最短路。格子里上方是 f，下方是 g+h。
-      </p>
-
       <ul className="legend">
-        <li><i className="swatch swatch-flat" aria-hidden="true"/>平地 1</li>
+        <li><i className="swatch swatch-start" aria-hidden="true"/>起点</li>
+        <li><i className="swatch swatch-goal" aria-hidden="true"/>终点</li>
         <li><i className="swatch swatch-sand" aria-hidden="true"/>沙地 3</li>
         <li><i className="swatch swatch-ridge" aria-hidden="true"/>山地 5</li>
         <li><i className="swatch swatch-wall" aria-hidden="true"/>墙</li>
         <li><i className="swatch swatch-frontier" aria-hidden="true"/>开放列表</li>
         <li><i className="swatch swatch-seen" aria-hidden="true"/>已确定</li>
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 最短路</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前</li>
+        <li><i className="swatch swatch-path" aria-hidden="true"/>最短路</li>
       </ul>
 
       {viewMode === 'both' ? (
         <div className="compare-boards">
-          <figure>
+          <figure className="stage-card board-stage">
             <figcaption>
               <span>A* 最终结果</span>
+              <span className="cap-badge">已确定 {compare.astarSettled} 格</span>
             </figcaption>
             {astarBoardFinal(weights, aFrames, onCycle)}
           </figure>
-          <figure>
+          <figure className="stage-card board-stage">
             <figcaption>
               <span>Dijkstra 最终结果</span>
+              <span className="cap-badge">已确定 {compare.dijkstraSettled} 格</span>
             </figcaption>
             <WeightedGridBoard
               weights={weights}
@@ -204,7 +195,24 @@ export default function AstarPage () {
             />
           </figure>
         </div>
-      ) : showDijkstra ? dijkstraBoard : astarBoard}
+      ) : (
+        <div className="stage-card board-stage">
+          {showDijkstra ? dijkstraBoard : astarBoard}
+        </div>
+      )}
+
+      <p className="compare-note" data-testid="compare-note">
+        {compare.astarFound
+          ? (saved > 0
+            ? `同一地形跑完后，A* 比 Dijkstra 少确定 ${saved} 个格子，路径代价相同。`
+            : saved === 0
+              ? '同一地形跑完后，两者确定的格子数相同，路径代价相同。'
+              : `同一地形跑完后，A* 确定了 ${compare.astarSettled} 个格子，Dijkstra 确定了 ${compare.dijkstraSettled} 个，路径代价相同。`)
+          : '终点不可达：两种搜索都会确定所有能走到的格子。'}
+      </p>
+      <p className="compare-note compare-note-sub">
+        启发函数 h = 到终点的曼哈顿距离 × 1（可采纳且一致）。探索到的格子显示 f 及 g+h，未探索格子仅保留地形代价。
+      </p>
 
       {showDijkstra ? (
         <div className="frontier-row" aria-label="优先队列">

@@ -185,7 +185,8 @@ export default function BstPage () {
       ) : null}
 
       <ul className="legend">
-        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前 / 命中</li>
+        <li><i className="swatch swatch-mid" aria-hidden="true"/>当前</li>
+        <li><i className="swatch swatch-path" aria-hidden="true"/>命中 / 插入</li>
         <li><i className="swatch swatch-frontier" aria-hidden="true"/>比较路径 / 栈</li>
         <li><i className="swatch swatch-seen" aria-hidden="true"/>已访问 / 已输出</li>
       </ul>

@@ -71,9 +71,10 @@ export default function BubblePage () {
       <ul className="legend">
         <li><i className="swatch swatch-low" aria-hidden="true"/>未排序</li>
         <li><i className="swatch swatch-mid" aria-hidden="true"/>正在比较</li>
-        <li><i className="swatch swatch-quiet" aria-hidden="true"/>已归位</li>
+        <li><i className="swatch swatch-path" aria-hidden="true"/>已归位</li>
       </ul>
       <Beads
+        outTone="sorted"
         values={view.values}
         ids={view.ids}
         hot={view.hot}

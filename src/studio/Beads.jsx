@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 
 function magnitude (values) {
   let min = 0
@@ -11,15 +12,28 @@ function magnitude (values) {
   return { min, span }
 }
 
-export default function Beads ({ values, ids, hot = [], lo = -1, hi = -1, marks = {}, dim = false }) {
+const SWAP_SPRING = { type: 'spring', stiffness: 420, damping: 32 }
+
+export default function Beads ({
+  values,
+  ids,
+  hot = [],
+  lo = -1,
+  hi = -1,
+  marks = {},
+  dim = false,
+  outTone = 'dim'
+}) {
   const n = values.length
   const trackRef = useRef(null)
   const [box, setBox] = useState(null)
   const ranged = n > 0 && lo >= 0 && hi >= lo && hi < n
   const scale = magnitude(values)
-  const indexById = new Map()
-  for (let i = 0; i < ids.length; i++) indexById.set(ids[i], i)
-  const order = ids.length === n ? ids.slice().sort((a, b) => a - b) : values.map((_, index) => index)
+  const items = values.map((value, index) => ({
+    id: ids && ids.length === n ? ids[index] : index,
+    index,
+    value
+  }))
 
   useLayoutEffect(() => {
     const track = trackRef.current
@@ -30,18 +44,20 @@ export default function Beads ({ values, ids, hot = [], lo = -1, hi = -1, marks 
         setBox(null)
         return
       }
-      const start = track.querySelector(`.bead[data-index="${lo}"]`)
-      const end = track.querySelector(`.bead[data-index="${hi}"]`)
-      const startVal = track.querySelector(`.bead-val[data-index="${lo}"]`)
-      if (!start || !end || !startVal) return
-      const host = track.getBoundingClientRect()
-      const a = start.getBoundingClientRect()
-      const b = end.getBoundingClientRect()
-      const value = startVal.getBoundingClientRect()
+      const style = window.getComputedStyle(track)
+      const gap = parseFloat(style.columnGap || style.gap || '12') || 12
+      const trackWidth = track.clientWidth
+      const colW = (trackWidth - gap * Math.max(0, n - 1)) / n
+      const left = lo * (colW + gap)
+      const width = (hi - lo + 1) * colW + (hi - lo) * gap
+      const valEl = track.querySelector('.bead-val')
+      const top = valEl
+        ? valEl.getBoundingClientRect().bottom - track.getBoundingClientRect().top + 8
+        : 186
       setBox({
-        left: a.left - host.left,
-        width: Math.max(0, b.right - a.left),
-        top: value.bottom - host.top + 8
+        left: Math.max(0, left),
+        width: Math.max(0, width),
+        top
       })
     }
 
@@ -53,7 +69,7 @@ export default function Beads ({ values, ids, hot = [], lo = -1, hi = -1, marks 
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [ranged, lo, hi, n, ids, values])
+  }, [ranged, lo, hi, n])
 
   const hotText = hot.length
     ? `，正在看下标 ${hot.join(' 和 ')}`
@@ -61,7 +77,7 @@ export default function Beads ({ values, ids, hot = [], lo = -1, hi = -1, marks 
   const label = `序列 ${values.join(' ')}${hotText}`
 
   return (
-    <figure className="beads-fig">
+    <figure className="stage-card beads-fig">
       <div
         className="beads-track"
         ref={trackRef}
@@ -75,32 +91,43 @@ export default function Beads ({ values, ids, hot = [], lo = -1, hi = -1, marks 
         aria-label={label}
       >
         {ranged && box ? <div className="span" aria-hidden="true"/> : null}
-        {order.map(id => {
-          const index = indexById.has(id) ? indexById.get(id) : id
-          const value = values[index]
+        {items.map(({ id, index, value }) => {
           const height = value === 0
-            ? 3
-            : Math.max(10, Math.round(Math.abs(value) / scale.span * 128))
+            ? 8
+            : Math.max(16, Math.round(Math.abs(value) / scale.span * 144))
           const isHot = hot.indexOf(index) !== -1
           const out = dim || (ranged && (index < lo || index > hi))
           const mark = marks[index] || []
+          const isPivot = mark.indexOf('枢') !== -1
           const className = [
             'bead-bar',
-            isHot ? 'is-hot' : '',
-            out ? 'is-out' : ''
+            isPivot ? 'is-pivot' : '',
+            !isPivot && isHot ? 'is-hot' : '',
+            !isPivot && !isHot && out ? (outTone === 'sorted' ? 'is-sorted' : 'is-out') : ''
           ].filter(Boolean).join(' ')
+
           return (
-            <div key={id} className="bead" data-index={index} style={{ '--i': index }}>
+            <motion.div
+              key={id}
+              layout
+              transition={SWAP_SPRING}
+              className="bead"
+              data-index={index}
+            >
               <div className="bead-plot">
-                <div className={className} style={{ '--h': height }}/>
+                <motion.div
+                  className={className}
+                  animate={{ height }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                />
               </div>
-              <div className={out ? 'bead-val is-out' : 'bead-val'} data-index={index}>{value}</div>
+              <div className={out && outTone !== 'sorted' ? 'bead-val is-out' : 'bead-val'} data-index={index}>{value}</div>
               <div className="marks">
                 {mark.map(item => (
-                  <span key={item} className={item === '枢' ? 'mark mark-mid' : 'mark'}>{item}</span>
+                  <span key={item} className={item === '枢' ? 'mark mark-pivot' : 'mark'}>{item}</span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           )
         })}
       </div>

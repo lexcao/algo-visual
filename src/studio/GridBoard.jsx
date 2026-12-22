@@ -1,11 +1,12 @@
 import React from 'react'
 import { COLS, GOAL, ROWS, START } from '../algorithms/grid'
 
-function includes (list, r, c) {
+function indexIn (list, r, c) {
+  if (!list) return -1
   for (let i = 0; i < list.length; i++) {
-    if (list[i].r === r && list[i].c === c) return true
+    if (list[i].r === r && list[i].c === c) return i
   }
-  return false
+  return -1
 }
 
 export default function GridBoard ({
@@ -26,15 +27,19 @@ export default function GridBoard ({
       const isGoal = r === GOAL.r && c === GOAL.c
       const isWall = wallSet.has(key)
       const isCurrent = current && current.r === r && current.c === c
-      const onPath = found && includes(path, r, c)
-      const inFrontier = includes(frontier, r, c)
-      const wasVisited = includes(visited, r, c)
+      const pathIdx = found ? indexIn(path, r, c) : -1
+      const onPath = pathIdx !== -1
+      const inFrontier = indexIn(frontier, r, c) !== -1
+      const wasVisited = indexIn(visited, r, c) !== -1
       const className = [
         'cell',
+        isStart ? 'is-start' : '',
+        isGoal ? 'is-goal' : '',
         isWall ? 'is-wall' : '',
-        isCurrent || onPath ? 'is-current' : '',
-        !isCurrent && !onPath && inFrontier ? 'is-frontier' : '',
-        !isCurrent && !onPath && !inFrontier && wasVisited ? 'is-seen' : ''
+        onPath ? 'is-path' : '',
+        !onPath && isCurrent ? 'is-current' : '',
+        !onPath && !isCurrent && inFrontier ? 'is-frontier' : '',
+        !onPath && !isCurrent && !inFrontier && wasVisited ? 'is-seen' : ''
       ].filter(Boolean).join(' ')
       let name = `第 ${r + 1} 行第 ${c + 1} 列`
       if (isStart) name += '，起点'
@@ -46,12 +51,19 @@ export default function GridBoard ({
           key={key}
           type="button"
           className={className}
+          style={onPath ? { '--path-i': pathIdx } : undefined}
           aria-pressed={isWall}
           disabled={isStart || isGoal}
           aria-label={name}
           onClick={() => onToggle(r, c)}
         >
-          {isStart ? '起' : isGoal ? '终' : ''}
+          {isStart ? (
+            <span className="cell-endpoint">起</span>
+          ) : isGoal ? (
+            <span className="cell-endpoint">终</span>
+          ) : isWall ? (
+            <span className="cell-wall-mark" aria-hidden="true"/>
+          ) : null}
         </button>
       )
     }

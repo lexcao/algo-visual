@@ -17,7 +17,7 @@ export default function TreeBoard ({
   }
 
   return (
-    <div className="tree-board" role="region" aria-label="二叉搜索树画布">
+    <div className="stage-card tree-board" role="region" aria-label="二叉搜索树画布">
       <svg
         className="tree-svg"
         viewBox={`0 0 ${layout.width} ${layout.viewHeight}`}
@@ -38,13 +38,15 @@ export default function TreeBoard ({
           const isCurrent = currentId === node.id
           const isFound = foundId === node.id
           const isInserted = insertedId === node.id
+          const isSuccess = isFound || isInserted
           const isVisited = visitedSet.has(node.id)
           const onPath = pathSet.has(node.id)
           const nodeClass = [
             'tree-node',
-            isCurrent || isFound || isInserted ? 'is-current' : '',
-            !isCurrent && !isFound && !isInserted && onPath ? 'is-path' : '',
-            !isCurrent && !isFound && !isInserted && !onPath && isVisited ? 'is-seen' : ''
+            isSuccess ? 'is-found' : '',
+            !isSuccess && isCurrent ? 'is-current' : '',
+            !isSuccess && !isCurrent && onPath ? 'is-path' : '',
+            !isSuccess && !isCurrent && !onPath && isVisited ? 'is-seen' : ''
           ].filter(Boolean).join(' ')
 
           return (
@@ -63,7 +65,8 @@ export default function TreeBoard ({
                 }
               }}
             >
-              <circle r="21"/>
+              {(isCurrent || isSuccess) ? <circle className="tree-halo" r="28"/> : null}
+              <circle className="tree-circle" r="22"/>
               <text dy="0.35em" textAnchor="middle">{node.val}</text>
             </g>
           )
