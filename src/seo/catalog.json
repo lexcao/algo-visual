@@ -20,6 +20,12 @@
       "labelEn": "Quick"
     },
     {
+      "id": "merge-sort",
+      "path": "/sorting/merge-sort",
+      "labelZh": "归并",
+      "labelEn": "Merge"
+    },
+    {
       "id": "grid-search",
       "path": "/graph/grid-search",
       "labelZh": "网格",
@@ -145,6 +151,23 @@
       "complexityZh": "平均时间 O(n log n)。每次都切成极不平衡的两段时，退化为 O(n²)。这里画出的调用深度平均是 O(log n)。",
       "complexityEn": "Average time is O(n log n). Splits that are always unbalanced degrade to O(n²). The call depth drawn here is O(log n) on average.",
       "preview": "7 2 1 6 8 5 3 4"
+    },
+    {
+      "id": "merge-sort",
+      "path": "/sorting/merge-sort",
+      "family": "sorting",
+      "teaches": "Merge sort",
+      "titleSuffix": "归并排序",
+      "labelZh": "归并排序",
+      "labelEn": "Merge sort",
+      "summary": "逐步演示归并排序：将区间拆成两半，再比较并合并有序的两段。可改序列，可播放、暂停、单步和变速。",
+      "introZh": "先把区间不断拆成两半，直到每段只剩一个数。再比较左右两段，把较小的数依次写回，合并成有序的一段。",
+      "introEn": "Split each range into halves, then merge the sorted halves back together.",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "complexityZh": "每层拆分和合并共处理 n 个数，层数为 O(log n)，时间是 O(n log n)。合并时需要 O(n) 的额外空间。",
+      "complexityEn": "Each level takes O(n) work across O(log n) levels, with O(n) extra space.",
+      "preview": "8 3 5 1 9 2 7 4"
     },
     {
       "id": "grid-search",
