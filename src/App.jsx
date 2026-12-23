@@ -8,6 +8,7 @@ import BubblePage from './pages/BubblePage'
 import DijkstraPage from './pages/DijkstraPage'
 import GridPage from './pages/GridPage'
 import QuickPage from './pages/QuickPage'
+import MergePage from './pages/MergePage'
 import TwoPointersPage from './pages/TwoPointersPage'
 import WindowPage from './pages/WindowPage'
 
@@ -29,6 +30,11 @@ export default function App () {
         <Route exact path="/sorting/quick-sort">
           <Shell>
             <QuickPage/>
+          </Shell>
+        </Route>
+        <Route exact path="/sorting/merge-sort">
+          <Shell>
+            <MergePage/>
           </Shell>
         </Route>
         <Route exact path="/graph/grid-search">

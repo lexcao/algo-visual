@@ -30,7 +30,7 @@
       "dest": "/binary-search/$1/index.html"
     },
     {
-      "src": "/sorting/(bubble-sort|quick-sort)/?",
+      "src": "/sorting/(bubble-sort|quick-sort|merge-sort)/?",
       "headers": { "cache-control": "public, max-age=0, must-revalidate" },
       "dest": "/sorting/$1/index.html"
     },

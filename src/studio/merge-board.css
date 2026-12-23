@@ -1,0 +1,31 @@
+.merge-board { margin: 2rem 0; min-width: 0; }
+.merge-board figcaption, .merge-label { font-size: .85rem; margin: 0 0 .6rem; }
+.merge-array-note { display: inline-block; margin-left: .75rem; color: var(--ink-quiet); font-size: .8rem; }
+.merge-legend .merge-swatch-active { background: var(--mark); box-shadow: inset 0 0 0 2px var(--cinnabar); }
+.merge-legend .merge-swatch-pending { background: var(--bone-raised); box-shadow: inset 0 0 0 1px var(--line); }
+.merge-legend .merge-swatch-sorted { background: var(--ink-quiet); }
+.merge-values, .merge-level { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 3px; }
+.merge-cell { min-width: 0; text-align: center; padding: .5rem 0; border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere; }
+.merge-cell span, .merge-cell small { display: block; }
+.merge-cell small { opacity: .6; }
+.merge-cell.is-write, .merge-source-values .is-current { background: var(--mark); color: var(--ink); box-shadow: inset 0 0 0 2px var(--cinnabar); }
+.merge-label { margin-top: 1.2rem; }
+.merge-level { margin-bottom: 4px; }
+.merge-segment { min-width: 0; text-align: center; padding: .35rem 1px; border: 1px solid var(--line); border-radius: 4px; background: var(--bone-raised); color: var(--ink); }
+.merge-segment-values { display: flex; justify-content: center; flex-wrap: wrap; column-gap: .4em; font-size: .8rem; line-height: 1.3; }
+.merge-segment-values > span { white-space: nowrap; }
+.merge-segment-range { display: block; color: var(--ink-quiet); font-size: .65rem; }
+.merge-segment.is-sorted { background: var(--ink-quiet); color: var(--bone-raised); }
+.merge-segment.is-sorted .merge-segment-range { color: inherit; }
+.merge-segment.is-active { background: var(--mark); color: var(--ink); outline: 2px solid var(--cinnabar); outline-offset: -2px; }
+.merge-segment.is-active .merge-segment-range { color: var(--ink-quiet); }
+.merge-sources { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1rem; font-size: .85rem; }
+.merge-sources p { margin: 0; }
+.merge-source-values { display: flex; gap: 3px; margin-top: .3rem; }
+.merge-source-values span { min-width: 1.8em; padding: .2rem; text-align: center; border: 1px solid var(--line); border-radius: 3px; overflow-wrap: anywhere; }
+.merge-source-values .is-used { opacity: .4; }
+@media (max-width: 480px) {
+  .merge-segment-values { font-size: .6rem; column-gap: .6em; row-gap: .2em; }
+  .merge-segment-range { display: none; }
+  .merge-cell { font-size: .7rem; }
+}
